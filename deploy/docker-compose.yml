@@ -25,6 +25,7 @@ x-api-env: &api-env
   FORWARDED_ALLOW_IPS: "*"
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
   CORS_ORIGINS: ${CORS_ORIGINS:-[]}
+  ALLOW_HTTP_REDIRECTS: ${ALLOW_HTTP_REDIRECTS:-false}
 
 x-api-build: &api-build
   context: ../auth-server

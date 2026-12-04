@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     CORS_ORIGINS: list[str] = []
     # Proxies whose X-Forwarded-For is trusted, so rate limits and audit see the real client address.
     FORWARDED_ALLOW_IPS: str = "127.0.0.1"
+    # Allow http:// redirect URIs on any host (for apps on a LAN without TLS). Off: https, or http on localhost.
+    # Codes then travel unencrypted on that network; PKCE still stops a stolen code from being redeemed.
+    ALLOW_HTTP_REDIRECTS: bool = False
 
     # Database (PostgreSQL)
     DB_HOST: str = "localhost"

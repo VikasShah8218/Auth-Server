@@ -31,9 +31,8 @@ const SERVICE_SCOPES = [
 function redirectUriError(uri: string): string | null {
   try {
     const url = new URL(uri);
-    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
-    if (url.protocol !== "https:" && !(url.protocol === "http:" && local))
-      return `${uri}: use https, or http on localhost.`;
+    // http on other hosts is decided by the server (ALLOW_HTTP_REDIRECTS), which reports a refusal on save.
+    if (url.protocol !== "https:" && url.protocol !== "http:") return `${uri}: use https or http.`;
     if (url.hash) return `${uri}: remove the # part.`;
     return null;
   } catch {
