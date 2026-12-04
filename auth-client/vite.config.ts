@@ -23,11 +23,13 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     port,
+    // Listen on every interface, so other machines can open http://<this-PC-IP>:5181.
+    host: true,
     strictPort: true,
     // Keep the browser's Host header: the server's ISSUER, cookies and WebAuthn origin are this origin.
     proxy: Object.fromEntries(API_PATHS.map((path) => [path, { target: apiTarget, changeOrigin: false }])),
   },
-  preview: { port, strictPort: true },
+  preview: { port, strictPort: true, host: true },
   build: {
     target: "es2022",
     sourcemap: false,
